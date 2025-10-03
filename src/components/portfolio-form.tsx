@@ -51,8 +51,8 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
     resolver: zodResolver(portfolioSchema),
     mode: 'onChange',
     defaultValues: {
-      age: undefined,
-      yearsOfExperience: undefined,
+      age: '' as any,
+      yearsOfExperience: '' as any,
     }
   });
 
@@ -71,7 +71,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
 
   const handlePrev = () => {
     if (currentStep > 0) {
-      setCurrentStep(step => step + 1);
+      setCurrentStep(step => step - 1);
     }
   };
 
@@ -85,8 +85,8 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
       if (photoDataUri) {
         const result = await createPortfolioAction({
           ...values,
-          age: values.age || 0,
-          yearsOfExperience: values.yearsOfExperience || 0,
+          age: Number(values.age) || 0,
+          yearsOfExperience: Number(values.yearsOfExperience) || 0,
           isLegalToFreelance: values.isLegalToFreelance === 'yes',
           photoDataUri,
         });
@@ -209,7 +209,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                       <FormItem>
                         <FormLabel>Age</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="e.g. 25" {...field} onChange={e => field.onChange(e.target.value === '' ? undefined : +e.target.value)} value={field.value ?? ''} />
+                          <Input type="number" placeholder="e.g. 25" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -239,7 +239,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                                 <FormItem className="flex-1">
                                     <FormLabel>Years of Experience</FormLabel>
                                     <FormControl>
-                                    <Input type="number" placeholder="e.g. 5" {...field} onChange={e => field.onChange(e.target.value === '' ? undefined : +e.target.value)} value={field.value ?? ''} />
+                                    <Input type="number" placeholder="e.g. 5" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>

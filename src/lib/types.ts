@@ -8,15 +8,17 @@ export const portfolioSchema = z.object({
   isLegalToFreelance: z.enum(["yes", "no"], {
     required_error: "This field is required.",
   }),
-  age: z.coerce
-    .number({ invalid_type_error: "Please enter a valid age." })
-    .min(16, { message: "You must be at least 16 to use this service." })
-    .max(99, { message: "Please enter a valid age." }),
+  age: z.union([z.string().min(1, { message: "Please enter a valid age." }), z.number()])
+    .refine((val) => {
+        const num = Number(val);
+        return !isNaN(num) && num >= 16 && num <= 99;
+    }, { message: "You must be between 16 and 99." }),
   skills: z.string().min(2, { message: "Please describe your skills." }),
-  yearsOfExperience: z.coerce
-    .number({ invalid_type_error: "Please enter a number." })
-    .min(0, { message: "Experience cannot be negative." })
-    .max(50, { message: "Please enter a valid number of years." }),
+  yearsOfExperience: z.union([z.string().min(1, { message: "Please enter a number." }), z.number()])
+  .refine((val) => {
+      const num = Number(val);
+      return !isNaN(num) && num >= 0 && num <= 50;
+  }, { message: "Please enter a valid number of years between 0 and 50." }),
   skillLevel: z.enum(["beginner", "intermediate", "expert"], {
     required_error: "Please select your skill level.",
   }),
