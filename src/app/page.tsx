@@ -5,10 +5,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 import { PortfolioDisplay } from '@/components/portfolio-display';
 import { PortfolioForm } from '@/components/portfolio-form';
-import { Button } from '@/components/ui/button';
+
+type PortfolioContent = {
+  text: string;
+  photoUri: string;
+};
 
 export default function Home() {
-  const [portfolioContent, setPortfolioContent] = useState<string | null>(null);
+  const [portfolioContent, setPortfolioContent] = useState<PortfolioContent | null>(null);
 
   const handleReset = () => {
     setPortfolioContent(null);
@@ -26,7 +30,11 @@ export default function Home() {
             transition={{ duration: 0.5 }}
             className="w-full max-w-4xl"
           >
-            <PortfolioDisplay content={portfolioContent} onReset={handleReset} />
+            <PortfolioDisplay 
+              content={portfolioContent.text} 
+              photoUri={portfolioContent.photoUri} 
+              onReset={handleReset} 
+            />
           </motion.div>
         ) : (
           <motion.div
@@ -37,7 +45,7 @@ export default function Home() {
             transition={{ duration: 0.5 }}
             className="w-full"
           >
-             <PortfolioForm setPortfolioHtml={setPortfolioContent} />
+             <PortfolioForm setPortfolioContent={setPortfolioContent} />
           </motion.div>
         )}
       </AnimatePresence>

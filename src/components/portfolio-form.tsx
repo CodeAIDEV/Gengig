@@ -23,8 +23,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Logo } from './icons';
 
+type PortfolioContent = {
+  text: string;
+  photoUri: string;
+};
+
 type PortfolioFormProps = {
-  setPortfolioHtml: (html: string) => void;
+  setPortfolioContent: (content: PortfolioContent) => void;
 };
 
 type Step = {
@@ -41,7 +46,7 @@ const steps: Step[] = [
   { id: 5, title: 'Profile Picture', fields: ['photo'] },
 ];
 
-export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
+export function PortfolioForm({ setPortfolioContent }: PortfolioFormProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -58,23 +63,29 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
       yearsOfExperience: '',
       skillLevel: undefined,
       photo: undefined,
-    }
+    },
   });
 
   const { trigger, handleSubmit, watch } = form;
   const watchedPhoto = watch('photo');
 
   useEffect(() => {
+    let newUrl: string | null = null;
     if (watchedPhoto && watchedPhoto.length > 0) {
       const file = watchedPhoto[0];
       if (file instanceof File) {
-        const newUrl = URL.createObjectURL(file);
+        newUrl = URL.createObjectURL(file);
         setPhotoPreview(newUrl);
-        return () => URL.revokeObjectURL(newUrl);
       }
     } else {
       setPhotoPreview(null);
     }
+  
+    return () => {
+      if (newUrl) {
+        URL.revokeObjectURL(newUrl);
+      }
+    };
   }, [watchedPhoto]);
 
 
@@ -111,7 +122,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
         });
 
         if (result.success && result.data) {
-          setPortfolioHtml(result.data);
+          setPortfolioContent({ text: result.data, photoUri: photoDataUri });
         } else {
           toast({
             title: 'Generation Failed',
@@ -214,7 +225,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                       <FormItem>
                         <FormLabel>Age</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="e.g. 25" {...field} value={field.value ?? ''} />
+                          <Input type="number" placeholder="e.g. 25" {...field} value={field.value || ''} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -244,7 +255,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                                 <FormItem className="flex-1">
                                     <FormLabel>Years of Experience</FormLabel>
                                     <FormControl>
-                                    <Input type="number" placeholder="e.g. 5" {...field} value={field.value ?? ''} />
+                                    <Input type="number" placeholder="e.g. 5" {...field} value={field.value || ''} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
