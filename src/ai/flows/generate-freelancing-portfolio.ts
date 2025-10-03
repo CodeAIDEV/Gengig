@@ -1,9 +1,9 @@
 'use server';
 
 /**
- * @fileOverview A freelancing portfolio generation AI agent.
+ * @fileOverview A freelancing proposal generation AI agent.
  *
- * - generateFreelancingPortfolio - A function that generates a freelancing portfolio.
+ * - generateFreelancingPortfolio - A function that generates a freelancing proposal.
  * - GenerateFreelancingPortfolioInput - The input type for the generateFreelancingPortfolio function.
  * - GenerateFreelancingPortfolioOutput - The return type for the generateFreelancingPortfolio function.
  */
@@ -29,9 +29,9 @@ const GenerateFreelancingPortfolioInputSchema = z.object({
 export type GenerateFreelancingPortfolioInput = z.infer<typeof GenerateFreelancingPortfolioInputSchema>;
 
 const GenerateFreelancingPortfolioOutputSchema = z.object({
-  portfolioContent: z
+  proposalText: z
     .string()
-    .describe('The generated HTML content for the freelancing portfolio.'),
+    .describe('The generated proposal text for a freelancing job.'),
 });
 export type GenerateFreelancingPortfolioOutput = z.infer<typeof GenerateFreelancingPortfolioOutputSchema>;
 
@@ -45,25 +45,22 @@ const prompt = ai.definePrompt({
   name: 'generateFreelancingPortfolioPrompt',
   input: {schema: GenerateFreelancingPortfolioInputSchema},
   output: {schema: GenerateFreelancingPortfolioOutputSchema},
-  prompt: `You are an expert web designer specializing in creating freelancing portfolios.
+  prompt: `You are an expert freelancer who writes compelling job proposals on platforms like Upwork.
 
-You will use the following information to generate a visually appealing and professional-looking freelancing portfolio in HTML format.
+You will use the following information about a freelancer to write a proposal for a generic but relevant job posting.
 
-Full Name: {{{fullName}}}
-Legality to Freelance: {{#if isLegalToFreelance}}Yes{{else}}No{{/if}}
-Age: {{{age}}}
-Skills: {{{skills}}}
-Years of Experience: {{{yearsOfExperience}}}
-Skill Level: {{{skillLevel}}}
-Profile Picture: {{media url=photoDataUri}}
+Freelancer Details:
+- Full Name: {{{fullName}}}
+- Skills: {{{skills}}}
+- Years of Experience: {{{yearsOfExperience}}}
+- Skill Level: {{{skillLevel}}}
 
 Instructions:
-
-1. Use dark cyan (#4db6ac) as the primary color, dark bottle green (#003300) as the background color, and purple (#ab47bc) as the accent color.
-2. Use 'Belleza' (sans-serif) for headlines and 'Alegreya' (serif) for body text.
-3. Create a grid-based layout for consistent spacing and alignment.
-4. Use simple, outline-style icons to represent different skills and areas of expertise.
-5. The entire output should be a single block of HTML content that can be injected directly into the body of a page. Do NOT include <html>, <head>, or <body> tags.
+1.  Generate a compelling proposal in the style of a top-rated Upwork freelancer.
+2.  The proposal should be for a hypothetical, but realistic, project that matches the freelancer's skills. For example, if the skills are in 'React and UI/UX', the proposal could be for a 'Modern Web App UI Development' project.
+3.  The tone should be professional, confident, and persuasive.
+4.  The output should be plain text only. Do NOT use any HTML or Markdown.
+5.  Structure the proposal with a greeting, an introduction that shows you understand the (hypothetical) client's needs, a section highlighting your relevant skills and experience, and a strong call to action.
 `,
 });
 

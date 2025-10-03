@@ -10,7 +10,7 @@ export async function createPortfolioAction(
 ) {
   try {
     const result = await generateFreelancingPortfolio(data);
-    return { success: true, data: result.portfolioContent };
+    return { success: true, data: result.proposalText };
   } catch (error) {
     console.error(error);
     const errorMessage =

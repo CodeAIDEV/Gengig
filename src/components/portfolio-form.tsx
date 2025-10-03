@@ -65,22 +65,16 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
   const watchedPhoto = watch('photo');
 
   useEffect(() => {
-    let newUrl: string | null = null;
     if (watchedPhoto && watchedPhoto.length > 0) {
       const file = watchedPhoto[0];
       if (file instanceof File) {
-        newUrl = URL.createObjectURL(file);
+        const newUrl = URL.createObjectURL(file);
         setPhotoPreview(newUrl);
+        return () => URL.revokeObjectURL(newUrl);
       }
     } else {
       setPhotoPreview(null);
     }
-
-    return () => {
-      if (newUrl) {
-        URL.revokeObjectURL(newUrl);
-      }
-    };
   }, [watchedPhoto]);
 
 
@@ -121,7 +115,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
         } else {
           toast({
             title: 'Generation Failed',
-            description: result.error || 'Could not generate the portfolio. Please try again.',
+            description: result.error || 'Could not generate the proposal. Please try again.',
             variant: 'destructive',
           });
         }
@@ -151,7 +145,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
             </h1>
         </div>
         <CardTitle className="text-center">{steps[currentStep].title}</CardTitle>
-        <CardDescription className="text-center">Create your professional portfolio in minutes.</CardDescription>
+        <CardDescription className="text-center">Create a professional proposal in minutes.</CardDescription>
         <Progress value={(currentStep / (steps.length - 1)) * 100} className="w-full mt-4" />
       </CardHeader>
       <CardContent>
@@ -339,7 +333,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                 Generating...
               </>
             ) : (
-              'Create Portfolio'
+              'Create Proposal'
             )}
           </Button>
         )}
