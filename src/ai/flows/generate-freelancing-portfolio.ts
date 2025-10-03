@@ -47,7 +47,7 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateFreelancingPortfolioOutputSchema},
   prompt: `You are an expert web designer specializing in creating freelancing portfolios.
 
-You will use the following information to generate a visually appealing and professional-looking freelancing portfolio in HTML format. The portfolio should be full-screen landscape and should adapt to various screen sizes without scrolling.
+You will use the following information to generate a visually appealing and professional-looking freelancing portfolio in HTML format.
 
 Full Name: {{{fullName}}}
 Legality to Freelance: {{#if isLegalToFreelance}}Yes{{else}}No{{/if}}
@@ -59,13 +59,11 @@ Profile Picture: {{media url=photoDataUri}}
 
 Instructions:
 
-1.  Use dark cyan (#4db6ac) as the primary color, dark bottle green (#003300) as the background color, and purple (#ab47bc) as the accent color.
-2.  Use 'Belleza' (sans-serif) for headlines and 'Alegreya' (serif) for body text.
-3.  Create a grid-based layout for consistent spacing and alignment.
-4.  Use simple, outline-style icons to represent different skills and areas of expertise.
-5.  Implement subtle transition animations when displaying the portfolio.
-
-Your response should be a complete HTML document, including the <html>, <head>, and <body> tags.
+1. Use dark cyan (#4db6ac) as the primary color, dark bottle green (#003300) as the background color, and purple (#ab47bc) as the accent color.
+2. Use 'Belleza' (sans-serif) for headlines and 'Alegreya' (serif) for body text.
+3. Create a grid-based layout for consistent spacing and alignment.
+4. Use simple, outline-style icons to represent different skills and areas of expertise.
+5. The entire output should be a single block of HTML content that can be injected directly into the body of a page. Do NOT include <html>, <head>, or <body> tags.
 `,
 });
 
