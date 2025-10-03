@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm, type FieldName } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -64,6 +64,21 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
   const { trigger, handleSubmit, watch } = form;
   const watchedPhoto = watch('photo');
 
+  useEffect(() => {
+    if (watchedPhoto && watchedPhoto.length > 0) {
+      const file = watchedPhoto[0];
+      if (file && typeof file !== 'string') {
+        const newUrl = URL.createObjectURL(file);
+        setPhotoPreview(newUrl);
+
+        return () => URL.revokeObjectURL(newUrl);
+      }
+    } else {
+        setPhotoPreview(null);
+    }
+  }, [watchedPhoto]);
+
+
   const handleNext = async () => {
     const fields = steps[currentStep].fields;
     const output = await trigger(fields, { shouldFocus: true });
@@ -76,7 +91,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
 
   const handlePrev = () => {
     if (currentStep > 0) {
-      setCurrentStep(step => step - 1);
+      setCurrentStep(step => step + 1);
     }
   };
 
@@ -90,8 +105,8 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
       if (photoDataUri) {
         const result = await createPortfolioAction({
           ...values,
-          age: Number(values.age) || 0,
-          yearsOfExperience: Number(values.yearsOfExperience) || 0,
+          age: Number(values.age),
+          yearsOfExperience: Number(values.yearsOfExperience),
           isLegalToFreelance: values.isLegalToFreelance === 'yes',
           photoDataUri,
         });
@@ -120,20 +135,6 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
 
     reader.readAsDataURL(file);
   };
-  
-  if (watchedPhoto && watchedPhoto.length > 0) {
-    const file = watchedPhoto[0];
-    if (file && typeof file !== 'string') {
-        const newUrl = URL.createObjectURL(file);
-        if(newUrl !== photoPreview) {
-            if (photoPreview) URL.revokeObjectURL(photoPreview);
-            setPhotoPreview(newUrl);
-        }
-    }
-  } else if (photoPreview) {
-    URL.revokeObjectURL(photoPreview);
-    setPhotoPreview(null);
-  }
 
   return (
     <Card className="w-full max-w-2xl bg-card/80 backdrop-blur-sm shadow-2xl">
