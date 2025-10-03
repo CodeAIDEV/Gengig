@@ -65,17 +65,22 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
   const watchedPhoto = watch('photo');
 
   useEffect(() => {
+    let newUrl: string | null = null;
     if (watchedPhoto && watchedPhoto.length > 0) {
       const file = watchedPhoto[0];
-      if (file && typeof file !== 'string') {
-        const newUrl = URL.createObjectURL(file);
+      if (file instanceof File) {
+        newUrl = URL.createObjectURL(file);
         setPhotoPreview(newUrl);
-
-        return () => URL.revokeObjectURL(newUrl);
       }
     } else {
-        setPhotoPreview(null);
+      setPhotoPreview(null);
     }
+
+    return () => {
+      if (newUrl) {
+        URL.revokeObjectURL(newUrl);
+      }
+    };
   }, [watchedPhoto]);
 
 
@@ -91,7 +96,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
 
   const handlePrev = () => {
     if (currentStep > 0) {
-      setCurrentStep(step => step + 1);
+      setCurrentStep(step => step - 1);
     }
   };
 
