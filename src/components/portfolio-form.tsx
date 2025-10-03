@@ -50,6 +50,10 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
   const form = useForm<PortfolioFormValues>({
     resolver: zodResolver(portfolioSchema),
     mode: 'onChange',
+    defaultValues: {
+      age: undefined,
+      yearsOfExperience: undefined,
+    }
   });
 
   const { trigger, handleSubmit, watch } = form;
@@ -67,7 +71,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
 
   const handlePrev = () => {
     if (currentStep > 0) {
-      setCurrentStep(step => step - 1);
+      setCurrentStep(step => step + 1);
     }
   };
 
