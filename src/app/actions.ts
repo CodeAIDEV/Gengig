@@ -1,23 +1,14 @@
 "use server";
 
 import { generateFreelancingPortfolio, GenerateFreelancingPortfolioInput } from "@/ai/flows/generate-freelancing-portfolio";
-import { z } from "zod";
-
-const actionSchema = z.object({
-    fullName: z.string(),
-    isLegalToFreelance: z.boolean(),
-    age: z.number(),
-    skills: z.string(),
-    yearsOfExperience: z.number(),
-    skillLevel: z.string(),
-    photoDataUri: z.string(),
-});
+import { portfolioSchema } from "@/lib/types";
 
 export async function createPortfolioAction(
-  data: GenerateFreelancingPortfolioInput
+  data: GenerateFreelancingPortfolioInput & { photo: any }
 ) {
   try {
-    const validatedData = actionSchema.parse(data);
+    const { photo, ...rest } = data;
+    const validatedData = portfolioSchema.omit({ photo: true }).parse(rest);
     const result = await generateFreelancingPortfolio(validatedData);
     return { success: true, data: result.portfolioContent };
   } catch (error) {
