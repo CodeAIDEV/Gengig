@@ -59,7 +59,7 @@ Profile Picture: {{media url=photoDataUri}}
 
 Instructions:
 
-1.  Use dark cyan (#4db6ac) as the primary color, very pale cyan (#e0f2f1) as the background color, and purple (#ab47bc) as the accent color.
+1.  Use dark cyan (#4db6ac) as the primary color, dark bottle green (#003300) as the background color, and purple (#ab47bc) as the accent color.
 2.  Use 'Belleza' (sans-serif) for headlines and 'Alegreya' (serif) for body text.
 3.  Create a grid-based layout for consistent spacing and alignment.
 4.  Use simple, outline-style icons to represent different skills and areas of expertise.

@@ -67,7 +67,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
 
   const handlePrev = () => {
     if (currentStep > 0) {
-      setCurrentStep(step => step + 1);
+      setCurrentStep(step => step - 1);
     }
   };
 
@@ -81,6 +81,8 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
       if (photoDataUri) {
         const result = await createPortfolioAction({
           ...values,
+          age: values.age || 0,
+          yearsOfExperience: values.yearsOfExperience || 0,
           isLegalToFreelance: values.isLegalToFreelance === 'yes',
           photoDataUri,
         });
@@ -203,7 +205,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                       <FormItem>
                         <FormLabel>Age</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="e.g. 25" {...field} value={field.value ?? ''} />
+                          <Input type="number" placeholder="e.g. 25" {...field} onChange={e => field.onChange(e.target.value === '' ? undefined : +e.target.value)} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -233,7 +235,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                                 <FormItem className="flex-1">
                                     <FormLabel>Years of Experience</FormLabel>
                                     <FormControl>
-                                    <Input type="number" placeholder="e.g. 5" {...field} value={field.value ?? ''} />
+                                    <Input type="number" placeholder="e.g. 5" {...field} onChange={e => field.onChange(e.target.value === '' ? undefined : +e.target.value)} value={field.value ?? ''} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -272,20 +274,19 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                         <FormItem>
                         <FormLabel>Profile Picture</FormLabel>
                         <FormControl>
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center justify-center gap-4">
                                 <Avatar className="h-24 w-24">
                                     <AvatarImage src={photoPreview || undefined} alt="Profile picture preview" />
                                     <AvatarFallback>
                                         <User className="h-10 w-10 text-muted-foreground" />
                                     </AvatarFallback>
                                 </Avatar>
-                                <label className="flex-1 h-24 flex flex-col items-center justify-center w-full border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-muted transition-colors">
+                                <label className="h-24 w-24 flex flex-col items-center justify-center border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-muted transition-colors">
                                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
                                         <UploadCloud className="w-8 h-8 mb-2 text-muted-foreground" />
-                                        <p className="mb-2 text-sm text-muted-foreground">
-                                            <span className="font-semibold">Click to upload</span> or drag and drop
+                                        <p className="mb-2 text-sm text-center text-muted-foreground">
+                                            <span className="font-semibold">Click to upload</span>
                                         </p>
-                                        <p className="text-xs text-muted-foreground">PNG, JPG or WEBP (MAX. 5MB)</p>
                                     </div>
                                     <Input 
                                         type="file" 
