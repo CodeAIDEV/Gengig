@@ -67,7 +67,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
 
   const handlePrev = () => {
     if (currentStep > 0) {
-      setCurrentStep(step => step - 1);
+      setCurrentStep(step => step + 1);
     }
   };
 
@@ -203,7 +203,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                       <FormItem>
                         <FormLabel>Age</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="e.g. 25" {...field} value={field.value ?? ''}/>
+                          <Input type="number" placeholder="e.g. 25" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
