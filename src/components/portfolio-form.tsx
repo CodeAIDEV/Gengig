@@ -51,8 +51,13 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
     resolver: zodResolver(portfolioSchema),
     mode: 'onChange',
     defaultValues: {
-      age: '' as any,
-      yearsOfExperience: '' as any,
+      fullName: '',
+      isLegalToFreelance: undefined,
+      age: '',
+      skills: '',
+      yearsOfExperience: '',
+      skillLevel: undefined,
+      photo: undefined,
     }
   });
 
@@ -209,7 +214,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                       <FormItem>
                         <FormLabel>Age</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="e.g. 25" {...field} />
+                          <Input type="number" placeholder="e.g. 25" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -239,7 +244,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                                 <FormItem className="flex-1">
                                     <FormLabel>Years of Experience</FormLabel>
                                     <FormControl>
-                                    <Input type="number" placeholder="e.g. 5" {...field} />
+                                    <Input type="number" placeholder="e.g. 5" {...field} value={field.value ?? ''} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -285,7 +290,7 @@ export function PortfolioForm({ setPortfolioHtml }: PortfolioFormProps) {
                                         <User className="h-10 w-10 text-muted-foreground" />
                                     </AvatarFallback>
                                 </Avatar>
-                                <label className="h-24 w-24 flex flex-col items-center justify-center border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-muted transition-colors">
+                                <label className="h-24 w-24 aspect-square flex flex-col items-center justify-center border-2 border-dashed rounded-lg cursor-pointer bg-card hover:bg-muted transition-colors">
                                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
                                         <UploadCloud className="w-8 h-8 mb-2 text-muted-foreground" />
                                         <p className="mb-2 text-sm text-center text-muted-foreground">
